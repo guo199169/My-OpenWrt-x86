@@ -16,3 +16,11 @@
 # Add a feed source
 echo 'src-git helloworld https://github.com/fw876/helloworld' >>feeds.conf.default
 #echo 'src-git passwall https://github.com/xiaorouji/openwrt-passwall' >>feeds.conf.default
+# 添加 iStore 及其依赖源
+echo 'src-git istore https://github.com/linkease/istore;main' >> feeds.conf.default
+echo 'src-git nas https://github.com/linkease/nas-packages.git;master' >> feeds.conf.default
+echo 'src-git nas_luci https://github.com/linkease/nas-packages-luci.git;main' >> feeds.conf.default
+
+# 如果使用 Lede 源码，Diskman 和 TurboACC 通常已内置或在 packages 中，无需额外添加
+# 但为了保险，可以取消注释 helloworld 源（如果模板里有）来获取更多科学插件支持
+# sed -i 's/^#\(.*helloworld\)/\1/' feeds.conf.default
